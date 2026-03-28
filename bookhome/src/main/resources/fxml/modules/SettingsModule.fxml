@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.bookhome.controller.modules.SettingsModuleController"
+            style="-fx-background-color: #f5f5f5; -fx-padding: 0; -fx-border-color: transparent;"
+            fitToWidth="true">
+
+    <VBox spacing="0" style="-fx-background-color: #f5f5f5;">
+
+        <!-- Onglets de paramètres -->
+        <TabPane style="-fx-padding: 0; -fx-tab-min-height: 40;" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+            <!-- ===== ONGLET: MON COMPTE ===== -->
+            <Tab text="👤 Mon compte">
+                <ScrollPane fitToWidth="true" style="-fx-background-color: #f5f5f5; -fx-border-color: transparent;">
+                    <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+                        <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-spacing: 15;">
+
+                            <!-- Informations personnelles -->
+                            <Label text="📋 Informations personnelles" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+                            <Separator/>
+
+                            <HBox spacing="15">
+                                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                    <Label text="Nom" style="-fx-font-weight: bold; -fx-text-fill: #333333;"/>
+                                    <TextField fx:id="nomField" editable="false" style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-control-inner-background: #f5f5f5; -fx-border-color: #d0d0d0; -fx-border-width: 1;"/>
+                                </VBox>
+                                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                    <Label text="Prénom" style="-fx-font-weight: bold; -fx-text-fill: #333333;"/>
+                                    <TextField fx:id="prenomField" editable="false" style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-control-inner-background: #f5f5f5; -fx-border-color: #d0d0d0; -fx-border-width: 1;"/>
+                                </VBox>
+                            </HBox>
+
+                            <VBox spacing="5">
+                                <Label text="Email" style="-fx-font-weight: bold; -fx-text-fill: #333333;"/>
+                                <TextField fx:id="emailField" editable="false" style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-control-inner-background: #f5f5f5; -fx-border-color: #d0d0d0; -fx-border-width: 1;"/>
+                            </VBox>
+                        </VBox>
+
+                        <!-- Sécurité -->
+                        <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-spacing: 15;">
+                            <Label text="🔒 Sécurité - Changer le mot de passe" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #dc2626;"/>
+                            <Separator/>
+
+                            <VBox spacing="5">
+                                <Label text="Ancien mot de passe" style="-fx-font-weight: bold; -fx-text-fill: #333333;"/>
+                                <PasswordField fx:id="oldPasswordField" promptText="Entrez votre ancien mot de passe" style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #d0d0d0; -fx-border-width: 1;"/>
+                            </VBox>
+
+                            <VBox spacing="5">
+                                <Label text="Nouveau mot de passe" style="-fx-font-weight: bold; -fx-text-fill: #333333;"/>
+                                <PasswordField fx:id="newPasswordField" promptText="Entrez votre nouveau mot de passe (min 8 caractères)" style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #d0d0d0; -fx-border-width: 1;"/>
+                            </VBox>
+
+                            <VBox spacing="5">
+                                <Label text="Confirmer le mot de passe" style="-fx-font-weight: bold; -fx-text-fill: #333333;"/>
+                                <PasswordField fx:id="confirmPasswordField" promptText="Confirmez votre nouveau mot de passe" style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #d0d0d0; -fx-border-width: 1;"/>
+                            </VBox>
+
+                            <Label fx:id="passwordStrengthLabel" text="Force du mot de passe: -" style="-fx-font-size: 11; -fx-text-fill: #666666; -fx-padding: 5 0 0 0;"/>
+
+                            <HBox spacing="10" style="-fx-alignment: CENTER_RIGHT; -fx-padding: 20 0 0 0;">
+                                <Button text="❌ Annuler" style="-fx-padding: 10 20; -fx-background-color: #f8f9fa; -fx-border-color: #d0d0d0; -fx-border-width: 1; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand; -fx-font-weight: bold;"
+                                        onAction="#annulerMotDePasse"/>
+                                <Button text="✅ Mettre à jour" style="-fx-padding: 10 20; -fx-background-color: #28a745; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-weight: bold; -fx-cursor: hand;"
+                                        onAction="#changerMotDePasse"/>
+                            </HBox>
+                        </VBox>
+
+                        <Region VBox.vgrow="ALWAYS" />
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ===== ONGLET: PRÉFÉRENCES ===== -->
+            <Tab text="⚙️ Préférences">
+                <ScrollPane fitToWidth="true" style="-fx-background-color: #f5f5f5; -fx-border-color: transparent;">
+                    <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+                        <!-- Affichage -->
+                        <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-spacing: 15;">
+                            <Label text="🎨 Affichage" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+                            <Separator/>
+
+                            <HBox spacing="20" style="-fx-alignment: CENTER_LEFT;">
+                                <Label text="Thème:" style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-min-width: 100;"/>
+                                <ComboBox fx:id="themeCombo" prefWidth="200" style="-fx-padding: 8; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #d0d0d0; -fx-border-width: 1;">
+                                    <items>
+                                        <FXCollections fx:factory="observableArrayList">
+                                            <String fx:value="Clair"/>
+                                            <String fx:value="Sombre"/>
+                                        </FXCollections>
+                                    </items>
+                                </ComboBox>
+                            </HBox>
+
+                            <HBox spacing="20" style="-fx-alignment: CENTER_LEFT;">
+                                <Label text="Langue:" style="-fx-font-weight: bold; -fx-text-fill: #333333; -fx-min-width: 100;"/>
+                                <ComboBox fx:id="languageCombo" prefWidth="200" style="-fx-padding: 8; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #d0d0d0; -fx-border-width: 1;">
+                                    <items>
+                                        <FXCollections fx:factory="observableArrayList">
+                                            <String fx:value="Français"/>
+                                            <String fx:value="Anglais"/>
+                                        </FXCollections>
+                                    </items>
+                                </ComboBox>
+                            </HBox>
+                        </VBox>
+
+                        <!-- Notifications -->
+                        <VBox style="-fx-background-color: white; -fx-padding: 20; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-spacing: 15;">
+                            <Label text="🔔 Notifications" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+                            <Separator/>
+
+                            <CheckBox fx:id="notifyOvertimeCheckBox" text="🔴 Notifier les retards" selected="true" style="-fx-font-size: 12; -fx-text-fill: #333333; -fx-padding: 8;"/>
+                            <CheckBox fx:id="notifyBorrowCheckBox" text="📚 Notifier les nouveaux emprunts" selected="true" style="-fx-font-size: 12; -fx-text-fill: #333333; -fx-padding: 8;"/>
+                            <CheckBox fx:id="notifyReturnCheckBox" text="↩️ Notifier les retours" selected="true" style="-fx-font-size: 12; -fx-text-fill: #333333; -fx-padding: 8;"/>
+                        </VBox>
+
+                        <!-- Bouton Enregistrer -->
+                        <HBox spacing="10" style="-fx-alignment: CENTER_RIGHT; -fx-padding: 10 20 20 20;">
+                            <Button text="✅ Enregistrer les préférences" style="-fx-padding: 12 30; -fx-background-color: #28a745; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-weight: bold; -fx-font-size: 12; -fx-cursor: hand;"
+                                    onAction="#enregistrerPreferences"/>
+                        </HBox>
+
+                        <Region VBox.vgrow="ALWAYS" />
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+
+            <!-- ===== ONGLET: À PROPOS ===== -->
+            <Tab text="ℹ️ À propos">
+                <ScrollPane fitToWidth="true" style="-fx-background-color: #f5f5f5; -fx-border-color: transparent;">
+                    <VBox spacing="20" style="-fx-padding: 40; -fx-background-color: #f5f5f5; -fx-alignment: TOP_CENTER;">
+
+                        <VBox style="-fx-background-color: white; -fx-padding: 30; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-spacing: 15; -fx-alignment: CENTER; -fx-max-width: 500;">
+
+                            <Label text="📚" style="-fx-font-size: 48;"/>
+                            <Label text="BookHome" style="-fx-font-size: 26; -fx-font-weight: bold; -fx-text-fill: #1e40af;"/>
+                            <Label text="v1.0.0" style="-fx-font-size: 14; -fx-text-fill: #666666;"/>
+
+                            <Separator/>
+
+                            <Label text="Gestion Bibliothèque Municipale de Dakar" style="-fx-font-size: 13; -fx-text-fill: #333333; -fx-wrap-text: true; -fx-alignment: CENTER; -fx-font-weight: bold;"/>
+
+                            <Label text="Une application moderne et intuitive pour la gestion complète d'une bibliothèque municipale.&#10;&#10;Gérez facilement vos livres, adhérents, emprunts et retards." style="-fx-font-size: 12; -fx-text-fill: #666666; -fx-wrap-text: true; -fx-alignment: CENTER; -fx-line-spacing: 5;"/>
+
+                            <Separator/>
+
+                            <HBox spacing="15" style="-fx-alignment: CENTER;">
+                                <Hyperlink text="🌐 www.bookhome.local" style="-fx-font-size: 12; -fx-text-fill: #0078d4; -fx-padding: 5;" onAction="#ouvrirSite"/>
+                                <Label text="|" style="-fx-text-fill: #cccccc;"/>
+                                <Hyperlink text="📧 support@bookhome.local" style="-fx-font-size: 12; -fx-text-fill: #0078d4; -fx-padding: 5;" onAction="#envoyerEmail"/>
+                            </HBox>
+
+                            <Label text="© 2026 - Tous droits réservés" style="-fx-font-size: 11; -fx-text-fill: #999999; -fx-padding: 10 0 0 0;"/>
+
+                            <Label text="Développé avec ❤️ pour la Bibliothèque Municipale de Dakar" style="-fx-font-size: 10; -fx-text-fill: #aaaaaa;"/>
+                        </VBox>
+
+                        <Region VBox.vgrow="ALWAYS" />
+                    </VBox>
+                </ScrollPane>
+            </Tab>
+        </TabPane>
+    </VBox>
+</ScrollPane>

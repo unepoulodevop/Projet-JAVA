@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.bookhome.controller.modules.MembersModuleController"
+      spacing="15" style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+    <!-- En-tête avec boutons d'action -->
+    <HBox spacing="10" style="-fx-alignment: CENTER_LEFT;">
+        <Button text="➕ Ajouter un adhérent"
+                style="-fx-padding: 10 20; -fx-background-color: #0078d4; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-weight: bold; -fx-font-size: 12; -fx-cursor: hand;"
+                onAction="#ajouterAdherent"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <HBox spacing="10" style="-fx-alignment: CENTER_RIGHT;">
+            <TextField fx:id="searchField" promptText="Nom, prénom ou matricule..."
+                       style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-min-width: 250;"/>
+            <Button text="🔍 Rechercher"
+                    style="-fx-padding: 10 20; -fx-background-color: #f8f9fa; -fx-border-color: #d0d0d0; -fx-border-width: 1; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand;"
+                    onAction="#rechercher"/>
+        </HBox>
+    </HBox>
+
+    <!-- Tableau des adhérents -->
+    <TableView fx:id="membersTable" VBox.vgrow="ALWAYS" style="-fx-font-size: 11; -fx-padding: 0;"/>
+
+    <!-- Pied de page -->
+    <HBox style="-fx-alignment: CENTER_LEFT; -fx-padding: 10 0 0 0;">
+        <Label fx:id="statusLabel" text="0 adhérent(s)"
+               style="-fx-font-size: 11; -fx-text-fill: #666666;"/>
+    </HBox>
+</VBox>

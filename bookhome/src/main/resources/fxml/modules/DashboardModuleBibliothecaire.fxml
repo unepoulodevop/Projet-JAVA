@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.bookhome.controller.modules.DashboardModuleBibliothecaireController"
+            style="-fx-background-color: #f5f5f5; -fx-padding: 0;">
+
+    <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+        <!-- Titre -->
+        <Label text="📊 Tableau de Bord Bibliothécaire"
+               style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+        <!-- Section 1 : Statistiques principales (SIMPLIFIÉES) -->
+        <HBox spacing="15" style="-fx-alignment: TOP_LEFT;">
+
+            <!-- Card 1 : Emprunts en cours -->
+            <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #e5e7eb; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-pref-width: 250; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <Label text="🔄 Emprunts en cours" style="-fx-font-size: 12; -fx-text-fill: #6b7280; -fx-font-weight: bold;"/>
+                <Label fx:id="activeBorrowsLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+                <Label fx:id="borrowsDetailsLabel" text="À gérer aujourd'hui" style="-fx-font-size: 11; -fx-text-fill: #9ca3af;"/>
+            </VBox>
+
+            <!-- Card 2 : Retards -->
+            <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #fecaca; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-pref-width: 250; -fx-effect: dropshadow(gaussian, rgba(220,38,38,0.2), 5, 0, 0, 2);">
+                <Label text="⏰ Emprunts en retard" style="-fx-font-size: 12; -fx-text-fill: #dc2626; -fx-font-weight: bold;"/>
+                <Label fx:id="overdueLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #dc2626;"/>
+                <Label fx:id="overdueDetailsLabel" text="À signaler" style="-fx-font-size: 11; -fx-text-fill: #ef5350;"/>
+            </VBox>
+
+            <!-- Card 3 : Adhérents actifs -->
+            <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #e5e7eb; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-pref-width: 250; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <Label text="👥 Adhérents actifs" style="-fx-font-size: 12; -fx-text-fill: #6b7280; -fx-font-weight: bold;"/>
+                <Label fx:id="activeMembersLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                <Label fx:id="membersDetailsLabel" text="Dont 0 suspendus" style="-fx-font-size: 11; -fx-text-fill: #9ca3af;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Section 2 : Tableau des emprunts à traiter -->
+        <VBox spacing="10">
+            <Label text="📋 Emprunts à traiter aujourd'hui"
+                   style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+            <TableView fx:id="borrowsToHandleTable" prefHeight="250" style="-fx-font-size: 10;">
+                <columns>
+                    <TableColumn text="Adhérent" prefWidth="120" resizable="false"/>
+                    <TableColumn text="Livre" prefWidth="150" resizable="false"/>
+                    <TableColumn text="Date d'emprunt" prefWidth="120" resizable="false"/>
+                    <TableColumn text="Retour prévu" prefWidth="120" resizable="false"/>
+                    <TableColumn text="Status" prefWidth="80" resizable="false"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="borrowsStatus" text="0 emprunt(s)"
+                   style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+        </VBox>
+
+        <!-- Section 3 : Tableau des retards prioritaires -->
+        <VBox spacing="10">
+            <Label text="⚠️ Retards - Action prioritaire"
+                   style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #dc2626;"/>
+
+            <TableView fx:id="overdueTable" prefHeight="250" style="-fx-font-size: 10;">
+                <columns>
+                    <TableColumn text="Adhérent" prefWidth="120" resizable="false"/>
+                    <TableColumn text="Livre" prefWidth="150" resizable="false"/>
+                    <TableColumn text="Retour prévu" prefWidth="120" resizable="false"/>
+                    <TableColumn text="Retard (j)" prefWidth="80" resizable="false"/>
+                    <TableColumn text="Pénalité (FCFA)" prefWidth="120" resizable="false"/>
+                    <TableColumn text="Actions" prefWidth="100" resizable="false"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="overdueTableStatus" text="0 retard(s)"
+                   style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+        </VBox>
+
+        <!-- Section 4 : Informations utiles -->
+        <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: #eff6ff; -fx-border-radius: 8; -fx-border-color: #bfdbfe; -fx-border-width: 1;">
+            <Label text="ℹ️ Informations utiles pour le Bibliothécaire"
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #1e40af;"/>
+            <Label text="• Vous pouvez consulter, ajouter et modifier les adhérents"
+                   style="-fx-font-size: 11; -fx-text-fill: #1e40af;"/>
+            <Label text="• Vous pouvez gérer les emprunts et retours"
+                   style="-fx-font-size: 11; -fx-text-fill: #1e40af;"/>
+            <Label text="• Vous pouvez consulter les livres mais pas les supprimer"
+                   style="-fx-font-size: 11; -fx-text-fill: #1e40af;"/>
+            <Label text="• Les retards sont calculés automatiquement avec pénalités"
+                   style="-fx-font-size: 11; -fx-text-fill: #1e40af;"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

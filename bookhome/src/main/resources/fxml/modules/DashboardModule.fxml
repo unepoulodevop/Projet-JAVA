@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.LineChart?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.bookhome.controller.modules.DashboardModuleController"
+            style="-fx-background-color: #f5f5f5; -fx-padding: 0;">
+
+    <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+        <!-- Titre -->
+        <Label text="📊 Tableau de Bord Administrateur"
+               style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+        <!-- Section 1 : Statistiques principales (CARTES KPI) -->
+        <HBox spacing="15" style="-fx-alignment: TOP_LEFT;">
+
+            <!-- Card 1 : Total Livres -->
+            <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #e5e7eb; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-pref-width: 220; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <Label text="📚" style="-fx-font-size: 28;"/>
+                <Label fx:id="totalBooksLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+                <Label text="Livres en stock" style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+                <Label fx:id="booksDetailsLabel" text="0 disponibles" style="-fx-font-size: 10; -fx-text-fill: #9ca3af;"/>
+            </VBox>
+
+            <!-- Card 2 : Total Adhérents -->
+            <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #e5e7eb; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-pref-width: 220; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <Label text="👥" style="-fx-font-size: 28;"/>
+                <Label fx:id="totalMembersLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #10b981;"/>
+                <Label text="Adhérents actifs" style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+                <Label fx:id="membersDetailsLabel" text="0 actifs" style="-fx-font-size: 10; -fx-text-fill: #9ca3af;"/>
+            </VBox>
+
+            <!-- Card 3 : Emprunts en cours -->
+            <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #e5e7eb; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-pref-width: 220; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <Label text="🔄" style="-fx-font-size: 28;"/>
+                <Label fx:id="activeBorrowsLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #f59e0b;"/>
+                <Label text="Emprunts en cours" style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+                <Label fx:id="borrowsDetailsLabel" text="ce mois" style="-fx-font-size: 10; -fx-text-fill: #9ca3af;"/>
+            </VBox>
+
+            <!-- Card 4 : Retards -->
+            <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #fecaca; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-pref-width: 220; -fx-effect: dropshadow(gaussian, rgba(220,38,38,0.2), 5, 0, 0, 2);">
+                <Label text="⏰" style="-fx-font-size: 28;"/>
+                <Label fx:id="overdueLabel" text="0" style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #dc2626;"/>
+                <Label text="Retards signalés" style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+                <Label fx:id="overdueDetailsLabel" text="À traiter" style="-fx-font-size: 10; -fx-text-fill: #9ca3af;"/>
+            </VBox>
+        </HBox>
+
+        <!-- Section 2 : Graphiques -->
+        <HBox spacing="15" style="-fx-alignment: TOP_LEFT; -fx-padding: 10 0 0 0;">
+
+            <!-- Graphique 1 : Emprunts par mois (Line Chart) -->
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-pref-width: 500; HBox.hgrow: ALWAYS;">
+                <Label text="📈 Emprunts par mois (12 derniers mois)" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                <LineChart fx:id="borrowsLineChart" title="" style="-fx-padding: 10;" legendSide="BOTTOM" animated="false">
+                    <xAxis>
+                        <CategoryAxis label="Mois"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Nombre d'emprunts" lowerBound="0"/>
+                    </yAxis>
+                </LineChart>
+            </VBox>
+
+            <!-- Graphique 2 : Distribution des livres (Pie Chart) -->
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-pref-width: 400;">
+                <Label text="🥧 Distribution par catégorie" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                <PieChart fx:id="categoriesPieChart" style="-fx-padding: 10;" legendSide="BOTTOM" animated="false"/>
+            </VBox>
+        </HBox>
+
+        <!-- Section 3 : Plus de graphiques -->
+        <HBox spacing="15" style="-fx-alignment: TOP_LEFT; -fx-padding: 10 0 0 0;">
+
+            <!-- Graphique 3 : Top 5 livres empruntés (Bar Chart) -->
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-pref-width: 500;">
+                <Label text="📊 Top 5 livres les plus empruntés" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                <BarChart fx:id="topBooksBarChart" title="" style="-fx-padding: 10;" legendSide="BOTTOM" animated="false">
+                    <xAxis>
+                        <CategoryAxis label="Livres"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Emprunts" lowerBound="0"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+
+            <!-- Graphique 4 : Statut des livres (Pie Chart) -->
+            <VBox spacing="10" style="-fx-padding: 15; -fx-background-color: white; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-pref-width: 400;">
+                <Label text="📚 Disponibilité des livres" style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #1f2937;"/>
+                <PieChart fx:id="availabilityPieChart" style="-fx-padding: 10;" legendSide="BOTTOM" animated="false"/>
+            </VBox>
+        </HBox>
+
+        <!-- Section 4 : Tableau des retards -->
+        <VBox spacing="10" style="-fx-padding: 10 0 0 0;">
+            <Label text="⚠️ Liste des retards (pour action)"
+                   style="-fx-font-size: 16; -fx-font-weight: bold; -fx-text-fill: #dc2626;"/>
+
+            <TableView fx:id="overdueTable" prefHeight="200" style="-fx-font-size: 10;">
+                <columns>
+                    <TableColumn text="Adhérent" prefWidth="120" resizable="false"/>
+                    <TableColumn text="Livre" prefWidth="150" resizable="false"/>
+                    <TableColumn text="Retour prévu" prefWidth="120" resizable="false"/>
+                    <TableColumn text="Retard (j)" prefWidth="80" resizable="false"/>
+                    <TableColumn text="Pénalité (FCFA)" prefWidth="120" resizable="false"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="overdueTableStatus" text="0 retard(s)"
+                   style="-fx-font-size: 10; -fx-text-fill: #6b7280;"/>
+        </VBox>
+
+    </VBox>
+</ScrollPane>

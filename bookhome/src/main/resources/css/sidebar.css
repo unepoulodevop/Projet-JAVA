@@ -1,0 +1,192 @@
+/* ============================================
+   SIDEBAR - STYLES FLUENT DESIGN (Gris Clair)
+   ============================================ */
+
+.sidebar-vbox {
+    -fx-spacing: 0;
+    -fx-padding: 0;
+}
+
+/* Header Sidebar */
+.sidebar-header {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 15;
+    -fx-background-color: #4b5563;  /* Gris foncé */
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: #6b7280;  /* Gris moyen */
+}
+
+.sidebar-header .label {
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* User Info Section */
+.user-info {
+    -fx-padding: 15;
+    -fx-background-color: #374151;  /* Gris foncé */
+    -fx-border-color: #4b5563;  /* Gris foncé */
+    -fx-border-width: 0 0 1 0;
+    -fx-spacing: 5;
+}
+
+.user-info .label {
+    -fx-text-fill: white;
+}
+
+.user-name {
+    -fx-font-size: 14;
+    -fx-font-weight: bold;
+}
+
+.user-role {
+    -fx-font-size: 11;
+    -fx-text-fill: #9ca3af;  /* Gris clair */
+}
+
+/* Menu Items */
+.sidebar-button {
+    -fx-padding: 12 15;
+    -fx-font-size: 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-radius: 5;
+    -fx-text-fill: #d1d5db;  /* Gris clair pour le texte */
+    -fx-border-radius: 5;
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s ease;
+    -fx-background-color: #374151;  /* Gris foncé */
+    -fx-font-weight: 500;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #6b7280 !important;  /* Gris moyen au survol */
+    -fx-padding: 12 20;
+    -fx-text-fill: white;  /* Texte blanc au survol */
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 3, 0, 0, 1);
+}
+
+.sidebar-button:pressed {
+    -fx-opacity: 0.8;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.sidebar-button:focused {
+    -fx-border-color: #9ca3af;  /* Gris clair */
+    -fx-border-width: 2;
+}
+
+/* Active Button */
+.sidebar-button-active {
+    -fx-background-color: #6b7280 !important;  /* Gris moyen */
+    -fx-border-width: 2;
+    -fx-border-color: #9ca3af;  /* Gris clair */
+    -fx-text-fill: white;
+}
+
+/* Logout Button */
+.logout-button {
+    -fx-padding: 12 15;
+    -fx-font-size: 12;
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-radius: 5;
+    -fx-text-fill: white;
+    -fx-border-radius: 5;
+    -fx-cursor: hand;
+    -fx-background-color: #dc2626;  /* Rouge pour la déconnexion */
+    -fx-font-weight: 500;
+}
+
+.logout-button:hover {
+    -fx-background-color: #b91c1c !important;  /* Rouge foncé au survol */
+    -fx-padding: 12 20;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 3, 0, 0, 1);
+}
+
+/* Scroll Pane */
+.sidebar-scroll {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-fit-to-width: true;
+}
+
+.sidebar-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+.sidebar-scroll .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.sidebar-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #9ca3af;  /* Gris clair */
+    -fx-background-radius: 5;
+    -fx-padding: 2;
+}
+
+.sidebar-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #6b7280;  /* Gris moyen */
+}
+
+/* Menu Items Container */
+.sidebar-menu {
+    -fx-spacing: 5;
+    -fx-padding: 10;
+    -fx-background-color: #374151;  /* Gris foncé */
+}
+
+/* Collapse Button */
+.collapse-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14;
+    -fx-cursor: hand;
+    -fx-padding: 8;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.collapse-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+
+.collapse-button:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+/* Separator in Menu */
+.sidebar-separator {
+    -fx-padding: 5 0;
+    -fx-border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Icons/Emoji styling */
+.sidebar-icon {
+    -fx-font-size: 14;
+    -fx-padding: 0 8 0 0;
+}
+
+/* Transitions */
+@keyframes slideInLeft {
+    from {
+        -fx-translate-x: -100;
+        -fx-opacity: 0;
+    }
+    to {
+        -fx-translate-x: 0;
+        -fx-opacity: 1;
+    }
+}
+
+@keyframes slideOutLeft {
+    from {
+        -fx-translate-x: 0;
+        -fx-opacity: 1;
+    }
+    to {
+        -fx-translate-x: -100;
+        -fx-opacity: 0;
+    }
+}

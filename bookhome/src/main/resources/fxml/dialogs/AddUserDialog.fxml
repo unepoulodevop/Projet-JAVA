@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.bookhome.controller.modules.AddUserDialogController"
+            style="-fx-background-color: #ffffff; -fx-padding: 0;">
+
+    <VBox spacing="20" style="-fx-padding: 25; -fx-background-color: #ffffff;">
+
+        <!-- Titre -->
+        <Label text="➕ Créer un nouvel utilisateur"
+               style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1e40af;"/>
+
+        <Separator style="-fx-padding: 10 0;"/>
+
+        <!-- Section 1 : Informations personnelles -->
+        <VBox spacing="12">
+            <Label text="📋 Informations Personnelles"
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
+
+            <GridPane hgap="15" vgap="15" style="-fx-padding: 10;">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Prénom" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <TextField fx:id="prenomField" promptText="Ex: Jean"
+                               style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Nom" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <TextField fx:id="nomField" promptText="Ex: Dupont"
+                               style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Email" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <TextField fx:id="emailField" promptText="Ex: jean.dupont@email.com"
+                               style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <Separator style="-fx-padding: 10 0;"/>
+
+        <!-- Section 2 : Identifiants de connexion -->
+        <VBox spacing="12">
+            <Label text="🔐 Identifiants de Connexion"
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
+
+            <GridPane hgap="15" vgap="15" style="-fx-padding: 10;">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Login (identifiant unique)" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <TextField fx:id="loginField" promptText="Ex: jdupont"
+                               style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Mot de passe temporaire" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <HBox spacing="10">
+                        <PasswordField fx:id="passwordField" promptText="Généré automatiquement"
+                                       style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;" HBox.hgrow="ALWAYS"/>
+                        <Button text="🔄" onAction="#generatePassword"
+                                style="-fx-padding: 8 15; -fx-background-color: #f3f4f6; -fx-border-color: #d1d5db; -fx-border-width: 1; -fx-border-radius: 5; -fx-background-radius: 5; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1">
+                    <Label text="Force du mot de passe"
+                           style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <ProgressBar fx:id="passwordStrengthBar" prefHeight="8" style="-fx-accent: #ef4444;"/>
+                    <Label fx:id="passwordStrengthLabel" text="Faible"
+                           style="-fx-font-size: 10; -fx-text-fill: #ef4444;"/>
+                </VBox>
+            </GridPane>
+
+            <Label text="💡 L'utilisateur devra changer ce mot de passe à sa première connexion"
+                   style="-fx-font-size: 10; -fx-text-fill: #6b7280; -fx-italic: true;"/>
+        </VBox>
+
+        <Separator style="-fx-padding: 10 0;"/>
+
+        <!-- Section 3 : Paramètres -->
+        <VBox spacing="12">
+            <Label text="⚙️ Paramètres"
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
+
+            <GridPane hgap="15" vgap="15" style="-fx-padding: 10;">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Profil / Rôle" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <ComboBox fx:id="profilComboBox"
+                              style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Statut" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <ComboBox fx:id="statutComboBox"
+                              style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+
+                <CheckBox fx:id="forcePasswordCheckBox" text="Forcer le changement du mot de passe à la première connexion"
+                          style="-fx-font-size: 11;" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="1"/>
+            </GridPane>
+        </VBox>
+
+        <!-- Message d'erreur -->
+        <Label fx:id="errorLabel" text=""
+               style="-fx-text-fill: #dc2626; -fx-wrap-text: true; -fx-font-size: 11;"/>
+
+    </VBox>
+</ScrollPane>

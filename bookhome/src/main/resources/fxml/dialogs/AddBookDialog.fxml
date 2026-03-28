@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.bookhome.controller.modules.AddBookDialogController"
+            style="-fx-background-color: #ffffff; -fx-padding: 0;">
+
+    <VBox spacing="20" style="-fx-padding: 25; -fx-background-color: #ffffff;">
+
+        <!-- Titre -->
+        <Label text="📚 Ajouter/Modifier un livre"
+               style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #1e40af;"/>
+
+        <Separator style="-fx-padding: 10 0;"/>
+
+        <!-- Section 1 : Informations de base -->
+        <VBox spacing="12">
+            <Label text="📖 Informations de Base"
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
+
+            <GridPane hgap="15" vgap="15" style="-fx-padding: 10;">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <!-- ISBN -->
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="ISBN (identifiant unique)" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <TextField fx:id="isbnField" promptText="Ex: 978-2-07-074456-2"
+                               style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+
+                <!-- Titre -->
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Titre du livre" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <TextField fx:id="titreField" promptText="Ex: Le Petit Prince"
+                               style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+
+                <!-- Auteur -->
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Auteur" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <TextField fx:id="auteurField" promptText="Ex: Antoine de Saint-Exupéry"
+                               style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+
+                <!-- Année de publication -->
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Année de publication" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <TextField fx:id="anneeField" promptText="Ex: 1943"
+                               style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <Separator style="-fx-padding: 10 0;"/>
+
+        <!-- Section 2 : Catégorie et disponibilité -->
+        <VBox spacing="12">
+            <Label text="🏷️ Catégorie et Disponibilité"
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
+
+            <GridPane hgap="15" vgap="15" style="-fx-padding: 10;">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <!-- Catégorie -->
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Catégorie" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <ComboBox fx:id="categorieComboBox"
+                              style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+
+                <!-- Nombre d'exemplaires -->
+                <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Nombre d'exemplaires" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <Spinner fx:id="exemplairesSpinner" style="-fx-padding: 5; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+
+                <!-- Exemplaires disponibles -->
+                <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Exemplaires disponibles" style="-fx-font-weight: bold; -fx-text-fill: #374151; -fx-font-size: 11;"/>
+                    <Spinner fx:id="disponibleSpinner" style="-fx-padding: 5; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1;"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <Separator style="-fx-padding: 10 0;"/>
+
+        <!-- Section 3 : Description -->
+        <VBox spacing="12">
+            <Label text="📝 Description (optionnel)"
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
+
+            <TextArea fx:id="descriptionArea" promptText="Entrez une description du livre..."
+                      wrapText="true" prefRowCount="4"
+                      style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5; -fx-border-color: #e5e7eb; -fx-border-width: 1; -fx-font-size: 11;"/>
+        </VBox>
+
+        <!-- Message d'erreur -->
+        <Label fx:id="errorLabel" text=""
+               style="-fx-text-fill: #dc2626; -fx-wrap-text: true; -fx-font-size: 11;"/>
+
+    </VBox>
+</ScrollPane>

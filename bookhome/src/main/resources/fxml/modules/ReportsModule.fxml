@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.bookhome.controller.modules.ReportsModuleController"
+      spacing="15" style="-fx-padding: 20; -fx-background-color: #f5f5f5;">
+
+    <!-- Filtres -->
+    <HBox spacing="10" style="-fx-alignment: CENTER_LEFT;">
+        <Label text="Période:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="periodCombo" style="-fx-padding: 10; -fx-border-radius: 5; -fx-background-radius: 5;">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Ce mois"/>
+                    <String fx:value="Ce trimestre"/>
+                    <String fx:value="Cette année"/>
+                    <String fx:value="Tout le temps"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="📥 Exporter PDF" style="-fx-padding: 10 20; -fx-background-color: #dc3545; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;"
+                onAction="#exporterPDF"/>
+        <Button text="📊 Actualiser" style="-fx-padding: 10 20; -fx-background-color: #0078d4; -fx-text-fill: white; -fx-border-radius: 5; -fx-background-radius: 5;"
+                onAction="#actualiser"/>
+    </HBox>
+
+    <!-- Onglets de rapports -->
+    <TabPane style="-fx-padding: 0;">
+        <!-- Onglet: Statistiques -->
+        <Tab text="📈 Statistiques générales" closable="false">
+            <VBox spacing="15" style="-fx-padding: 15; -fx-background-color: #f5f5f5;">
+                <HBox spacing="15">
+                    <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label text="Total des emprunts" style="-fx-font-size: 12; -fx-text-fill: #666666;"/>
+                        <Label fx:id="totalBorrowsLabel" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #0078d4;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label text="Pénalités collectées" style="-fx-font-size: 12; -fx-text-fill: #666666;"/>
+                        <Label fx:id="totalPenaltiesLabel" text="0 FCFA" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #28a745;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label text="Livre le plus emprunté" style="-fx-font-size: 12; -fx-text-fill: #666666;"/>
+                        <Label fx:id="mostBorrowedLabel" text="N/A" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
+                    </VBox>
+                </HBox>
+
+                <Label text="Emprunts par mois" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333333; -fx-padding: 10 0 0 0;"/>
+                <Region VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2); -fx-min-height: 250;"/>
+            </VBox>
+        </Tab>
+
+        <!-- Onglet: Adhérents -->
+        <Tab text="👥 Rapport adhérents" closable="false">
+            <VBox spacing="15" style="-fx-padding: 15; -fx-background-color: #f5f5f5;">
+                <HBox spacing="15">
+                    <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label text="Adhérents actifs" style="-fx-font-size: 12; -fx-text-fill: #666666;"/>
+                        <Label fx:id="activeMembers" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #0078d4;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label text="Adhérents suspendus" style="-fx-font-size: 12; -fx-text-fill: #666666;"/>
+                        <Label fx:id="suspendedMembers" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #dc3545;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label text="Adhérent le plus actif" style="-fx-font-size: 12; -fx-text-fill: #666666;"/>
+                        <Label fx:id="mostActiveMember" text="N/A" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #333333;"/>
+                    </VBox>
+                </HBox>
+
+                <TableView fx:id="membersReportTable" VBox.vgrow="ALWAYS" style="-fx-font-size: 11;">
+                    <columns>
+                        <TableColumn text="Matricule" prefWidth="100" resizable="false"/>
+                        <TableColumn text="Nom" prefWidth="100" resizable="false"/>
+                        <TableColumn text="Emprunts" prefWidth="80" resizable="false"/>
+                        <TableColumn text="Retards" prefWidth="80" resizable="false"/>
+                        <TableColumn text="Pénalités (FCFA)" prefWidth="120" resizable="false"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <!-- Onglet: Livres -->
+        <Tab text="📚 Rapport livres" closable="false">
+            <VBox spacing="15" style="-fx-padding: 15; -fx-background-color: #f5f5f5;">
+                <HBox spacing="15">
+                    <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label text="Total livres" style="-fx-font-size: 12; -fx-text-fill: #666666;"/>
+                        <Label fx:id="totalBooks" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #0078d4;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label text="Livres disponibles" style="-fx-font-size: 12; -fx-text-fill: #666666;"/>
+                        <Label fx:id="availableBooks" text="0" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #28a745;"/>
+                    </VBox>
+                    <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                        <Label text="Taux de circulation" style="-fx-font-size: 12; -fx-text-fill: #666666;"/>
+                        <Label fx:id="circulationRate" text="0%" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #0078d4;"/>
+                    </VBox>
+                </HBox>
+
+                <TableView fx:id="booksReportTable" VBox.vgrow="ALWAYS" style="-fx-font-size: 11;">
+                    <columns>
+                        <TableColumn text="Titre" prefWidth="150" resizable="false"/>
+                        <TableColumn text="Auteur" prefWidth="120" resizable="false"/>
+                        <TableColumn text="Total" prefWidth="60" resizable="false"/>
+                        <TableColumn text="Emprunts" prefWidth="80" resizable="false"/>
+                        <TableColumn text="Disponible" prefWidth="80" resizable="false"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+    </TabPane>
+</VBox>
